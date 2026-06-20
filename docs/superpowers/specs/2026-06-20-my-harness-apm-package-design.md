@@ -75,6 +75,31 @@ my-harness/
    ```
    - apm 미설치 환경 배포가 필요하면 `apm pack`으로 플러그인 번들 생성.
 
+## 플러그인 관리
+
+APM은 플러그인을 양방향으로 다룬다.
+
+### 소비 (외부 플러그인 가져오기)
+- `apm.yml` 의존성에 직접 선언:
+  ```yaml
+  dependencies:
+    apm:
+      - github/awesome-copilot/plugins/context-engineering
+  ```
+- 마켓플레이스 경유:
+  ```bash
+  apm marketplace add github/awesome-copilot
+  apm install azure-cloud-development@awesome-copilot
+  ```
+
+### 생산 (플러그인으로 내보내기)
+- 모든 APM 패키지는 기본적으로 플러그인 호환. `apm pack`이 번들 루트에 `plugin.json`을
+  생성하여 Claude Code 등 플러그인 호스트가 **apm 없이도** 네이티브 로드 가능.
+- 대상 지정: `apm pack --marketplace claude,codex`(또는 `all` / `none`).
+
+> 초기 범위에서는 외부 플러그인 의존성은 비워두고(`dependencies.apm: []`),
+> 필요해지면 위 방식으로 추가한다. `apm pack` 내보내기는 배포 옵션으로 보유.
+
 ## 초기 작업 범위
 
 1. apm CLI 설치: `curl -sSL https://aka.ms/apm-unix | sh` → `apm --version` 확인.
