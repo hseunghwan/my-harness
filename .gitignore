@@ -1,0 +1,10 @@
+# APM 생성물 (apm install)
+apm.lock.yaml
+apm_modules/
+.claude/
+.github/
+.cursor/
+.codex/
+build/
+
+.DS_Store
