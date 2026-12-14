@@ -43,9 +43,15 @@ apm install hseunghwan/my-harness
 외부에서 받은 것, 도구가 관리하는 것, 프로젝트에 딸린 것, 공개할 수 없는 것은 `docs/external.md`에 누적 기록한다.
 
 ```bash
-python3 scripts/scan.py          # 이 PC에서 아직 기록 안 된 항목 확인
+python3 scripts/scan.py          # 이 PC에서 아직 기록 안 된 항목, 원본이 바뀐 스킬 확인
+python3 scripts/scan.py --diff   # 바뀐 파일의 diff까지 출력
 python3 scripts/scan.py --write  # 미분류 표에 추가 → 분류 후 섹션 이동
+python3 scripts/scan.py --accept devnews  # 원본 변경을 repo에 반영한 뒤 기준점 갱신
 ```
+
+`skills/`의 스킬은 `~/.claude/skills` 등에 있는 원본을 정리(개인 경로·이메일 제거)해 복사한 것이라 원본과 내용이 다르다. 그래서 둘을 직접 비교하지 않고, 마지막 `--accept` 때의 상태(`~/.local/state/my-harness/drift.json`, PC마다 따로)와 비교해 바뀐 쪽만 알려 준다.
+
+Mac mini에서는 Orca 봇 `mini`가 매주 월요일 09:00에 `scan.py --check`로 확인하고, 반영할 것이 있을 때만 정리해서 알려 준다.
 
 ## 주의
 

@@ -1,14 +1,25 @@
 #!/usr/bin/env python3
-"""Find skills, plugins, marketplaces, rules, MCP servers and project skill sets on this
-machine that are neither in skills/ nor recorded in docs/external.md.
+"""Check this machine against my-harness.
 
-  python3 scripts/scan.py           # report only
-  python3 scripts/scan.py --write   # append new items to the "미분류" table in docs/external.md
+1. New items: skills, plugins, marketplaces, rules, MCP servers and project skill sets that are
+   neither in skills/ nor recorded in docs/external.md.
+2. Drift: skills in skills/ whose local original (~/.claude/skills, ~/.codex/skills,
+   ~/.agents/skills) or repo copy changed since the last accepted check. The baseline lives
+   outside the repo, in ~/.local/state/my-harness/drift.json, because the originals differ
+   from the repo copies on purpose (personal paths and emails are replaced in the repo).
+
+  python3 scripts/scan.py                 # report
+  python3 scripts/scan.py --diff          # report, with diffs for drifted files
+  python3 scripts/scan.py --write         # also append new items to the "미분류" table in docs/external.md
+  python3 scripts/scan.py --accept [name] # record current state as the drift baseline (all skills, or the named ones)
+  python3 scripts/scan.py --check         # exit 1 when there are new items or drift, 0 otherwise
 
 Items are keyed by (kind, name). Locations are informational.
 """
+import difflib
+import hashlib
 import json
-import re
+import os
 import sys
 from pathlib import Path
 
@@ -18,6 +29,9 @@ REGISTRY = ROOT / "docs" / "external.md"
 WORKSPACE = HOME / "workspace"
 UNSORTED = "## 미분류"
 PROJECT_SKILL_DIRS = [".claude/skills", ".agents/skills", ".codex/skills", ".claude/agents", ".claude/commands"]
+ORIGIN_DIRS = [HOME / ".claude/skills", HOME / ".codex/skills", HOME / ".agents/skills"]
+STATE = Path(os.environ.get("XDG_STATE_HOME") or HOME / ".local/state") / "my-harness" / "drift.json"
+SKIP_PARTS = {"__pycache__", "node_modules", ".git", ".DS_Store"}
 
 
 def tilde(p):
@@ -103,6 +117,50 @@ def harness_skills():
     return {p.parent.name for p in (ROOT / "skills").glob("*/*/SKILL.md")}
 
 
+def tree(d):
+    out = {}
+    for f in sorted(d.rglob("*")):
+        rel = f.relative_to(d)
+        if f.is_file() and not SKIP_PARTS & set(rel.parts):
+            out[str(rel)] = hashlib.sha256(f.read_bytes()).hexdigest()
+    return out
+
+
+def pairs():
+    """(name, repo copy, local original) for each skill in skills/ that has an original here."""
+    for skill in sorted((ROOT / "skills").glob("*/*/SKILL.md"), key=lambda p: p.parent.name):
+        repo = skill.parent
+        for base in ORIGIN_DIRS:
+            orig = base / repo.name
+            if (orig / "SKILL.md").exists() and ROOT not in orig.resolve().parents:
+                yield repo.name, repo, orig
+                break
+
+
+def changed(now, before):
+    return sorted(k for k in set(now) | set(before) if now.get(k) != before.get(k))
+
+
+def drift(state):
+    found = []
+    for name, repo, orig in pairs():
+        base = state.get(name)
+        if base is None:
+            found.append((name, repo, orig, None, None))
+            continue
+        o, r = changed(tree(orig), base["orig"]), changed(tree(repo), base["repo"])
+        if o or r:
+            found.append((name, repo, orig, o, r))
+    return found
+
+
+def show_diff(path_a, path_b):
+    a = path_a.read_text(encoding="utf-8", errors="replace").splitlines() if path_a.exists() else []
+    b = path_b.read_text(encoding="utf-8", errors="replace").splitlines() if path_b.exists() else []
+    for line in difflib.unified_diff(a, b, tilde(path_a), tilde(path_b), lineterm="", n=2):
+        print("      " + line)
+
+
 def registry_keys(text):
     keys = set()
     for line in text.splitlines():
@@ -112,8 +170,22 @@ def registry_keys(text):
     return keys
 
 
+def accept(state, names):
+    for name, repo, orig in pairs():
+        if not names or name in names:
+            state[name] = {"origin": tilde(orig), "orig": tree(orig), "repo": tree(repo)}
+            print(f"기준점 기록: {name} ({tilde(orig)})")
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def main():
-    write = "--write" in sys.argv
+    args = sys.argv[1:]
+    write, check, with_diff = "--write" in args, "--check" in args, "--diff" in args
+    state = load_json(STATE)
+    if "--accept" in args:
+        accept(state, [a for a in args if not a.startswith("--")])
+        return
     text = REGISTRY.read_text(encoding="utf-8")
     known = registry_keys(text)
     mine = harness_skills()
@@ -132,6 +204,25 @@ def main():
         print(f"\n이 PC에서 찾지 못한 기록 {len(gone)}개 (다른 PC 전용이거나 삭제됨):")
         for kind, name in gone:
             print(f"  {kind:11} {name}")
+
+    drifted = drift(state)
+    if drifted:
+        print(f"\n원본과 어긋난 스킬 {len(drifted)}개 (마지막 --accept 이후 변경):")
+        for name, repo, orig, o, r in drifted:
+            if o is None:
+                print(f"  {name}: 기준점 없음. 원본과 repo 사본을 비교한 뒤 --accept {name}")
+                continue
+            print(f"  {name}  (원본 {tilde(orig)})")
+            for side, files in (("원본", o), ("repo", r)):
+                for f in files:
+                    print(f"    {side} 변경: {f}")
+                    if with_diff:
+                        show_diff(repo / f, orig / f)
+    else:
+        print("\n원본과 어긋난 스킬 없음")
+
+    if check:
+        sys.exit(1 if new or drifted else 0)
 
     if write and new:
         rows = "".join(
