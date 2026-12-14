@@ -1,5 +1,7 @@
 # my-harness — APM 패키지 설계
 
+> **2026-12-14: 대체됨.** APM 패키지(`.apm/`) 방식을 버리고 `skills/<work|life>/` 스킬 컬렉션 구조로 바꿨다. README.md 참고.
+
 - 작성일: 2026-06-20
 - 작성자: hseunghwan (cycle1223@synapsoft.co.kr)
 - 상태: 승인 대기 (사용자 리뷰)

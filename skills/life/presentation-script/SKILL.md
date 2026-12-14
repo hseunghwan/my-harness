@@ -1,3 +1,8 @@
+---
+name: presentation-script
+description: "Write a Korean speaker script in a flowing formal spoken register for a slide deck, from a slide index. Use when the user asks for a presentation script or speaker notes."
+---
+
 # 발표 스크립트 작성 프롬프트
 
 아래를 시스템 프롬프트 또는 지시문으로 붙여 쓴다. `{{ }}` 자리만 채우면 된다.

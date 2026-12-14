@@ -1,0 +1,37 @@
+{
+  "name": "my-harness",
+  "owner": {
+    "name": "hseunghwan"
+  },
+  "metadata": {
+    "description": "Personal agent skills, split into work and life"
+  },
+  "plugins": [
+    {
+      "name": "life",
+      "description": "Skills for personal life outside work",
+      "source": "./skills/life",
+      "strict": false,
+      "skills": [
+        "./korail-booking",
+        "./naver-booking",
+        "./nextlevel-career",
+        "./presentation-script",
+        "./sac-ticketing"
+      ]
+    },
+    {
+      "name": "work",
+      "description": "Skills for development and company work",
+      "source": "./skills/work",
+      "strict": false,
+      "skills": [
+        "./devnews",
+        "./explain-change",
+        "./explain-diff-html",
+        "./quiz",
+        "./visual-playground"
+      ]
+    }
+  ]
+}

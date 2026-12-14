@@ -1,0 +1,181 @@
+{
+  "name": "호두까기인형 12/19 14:00",
+  "showSN": 86292,
+  "playDate": "20261219",
+  "playTime": "14시 00분",
+  "intervalSec": 60,
+  "fastWindows": [
+    {
+      "from": "09:00",
+      "to": "09:05",
+      "intervalSec": 5
+    }
+  ],
+  "logEvery": 1,
+  "email": "you@example.com",
+  "priceName": "일반",
+  "delivery": "현장수령",
+  "payment": {
+    "method": "bank",
+    "bank": "국민은행"
+  },
+  "browser": {
+    "space": 2,
+    "sacPage": "p1",
+    "bookingPage": "p2"
+  },
+  "login": {
+    "keychainService": "sac.or.kr",
+    "id": "hsh9298080"
+  },
+  "notify": {
+    "script": "/ABSOLUTE/PATH/TO/sac-ticketing/scripts/notify.py",
+    "envFile": "/ABSOLUTE/PATH/TO/notify.env"
+  },
+  "rules": [
+    {
+      "name": "2층 B블록 3열 2번/4번 (1석)",
+      "count": 1,
+      "floor": 2,
+      "block": "B",
+      "rows": [
+        3,
+        3
+      ],
+      "seatsIn": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "2층 B블록 2~3열 2연석",
+      "count": 2,
+      "floor": 2,
+      "block": "B",
+      "rows": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "2층 A블록 2~3열 16~19 2연석",
+      "count": 2,
+      "floor": 2,
+      "block": "A",
+      "rows": [
+        2,
+        3
+      ],
+      "seats": [
+        16,
+        19
+      ]
+    },
+    {
+      "name": "2층 C블록 2~3열 1~4 2연석",
+      "count": 2,
+      "floor": 2,
+      "block": "C",
+      "rows": [
+        2,
+        3
+      ],
+      "seats": [
+        1,
+        4
+      ]
+    },
+    {
+      "name": "1층 B블록 1~15열 2연석",
+      "count": 2,
+      "floor": 1,
+      "block": "B",
+      "rows": [
+        1,
+        15
+      ]
+    },
+    {
+      "name": "1층 C블록 1~15열 1~5 2연석",
+      "count": 2,
+      "floor": 1,
+      "block": "C",
+      "rows": [
+        1,
+        15
+      ],
+      "seats": [
+        1,
+        5
+      ]
+    },
+    {
+      "name": "1층 A블록 열별 지정범위 2연석",
+      "count": 2,
+      "floor": 1,
+      "block": "A",
+      "rowRanges": [
+        {
+          "rows": [
+            1,
+            1
+          ],
+          "seats": [
+            1,
+            5
+          ]
+        },
+        {
+          "rows": [
+            2,
+            2
+          ],
+          "seats": [
+            2,
+            6
+          ]
+        },
+        {
+          "rows": [
+            3,
+            5
+          ],
+          "seats": [
+            3,
+            7
+          ]
+        },
+        {
+          "rows": [
+            6,
+            7
+          ],
+          "seats": [
+            4,
+            8
+          ]
+        },
+        {
+          "rows": [
+            8,
+            10
+          ],
+          "seats": [
+            5,
+            9
+          ]
+        },
+        {
+          "rows": [
+            11,
+            15
+          ],
+          "seats": [
+            6,
+            10
+          ]
+        }
+      ]
+    }
+  ]
+}

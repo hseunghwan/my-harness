@@ -1,53 +1,52 @@
 # my-harness
 
-내가 주로 쓰는 에이전트 하네스 모음. [Microsoft APM](https://microsoft.github.io/apm/) 패키지.
+내가 만들어 쓰는 에이전트 스킬 모음. `work`와 `life` 두 묶음으로 나눈다.
 
 ## 구조
 
 ```
-.apm/
-├── skills/        # 반복 사용 스킬 (각 폴더에 SKILL.md)
-├── prompts/       # 재사용 프롬프트 템플릿
-├── agents/        # 명명된 에이전트 (@agent-name)
-├── instructions/  # 파일 패턴별 상시 규칙
-└── mcp/           # MCP 서버 설정
+skills/
+├── work/<name>/SKILL.md   # 업무·개발
+└── life/<name>/SKILL.md   # 생활·개인
+.claude-plugin/marketplace.json   # 자동 생성 (scripts/sync-marketplace.py)
+docs/external.md                  # skills/ 밖에서 관리되는 것 전체 (누적 기록)
 ```
 
-(필요한 폴더만 생성. `skills/hello`는 설치 검증용 예시.)
+`apm.yml`과 `.apm/`은 쓰지 않는다. `skills/` 폴더만으로 아래 세 가지 방법에서 모두 인식된다.
 
-## 하네스 추가
+## 스킬 추가
 
-`.apm/<종류>/...`에 파일 추가 → `includes: auto`라 설치 시 자동 배포.
-스킬 frontmatter는 `name` + `description`("activate when ..." 패턴) 필수.
+1. `skills/<work|life>/<name>/SKILL.md` 를 만든다. 폴더 이름과 `name`이 같아야 한다.
+   - `scripts/`, `references/`, `assets/`는 같은 폴더에 두면 함께 설치된다.
+   - frontmatter는 ASCII로 쓰고, `description`은 따옴표로 감싼다.
+   - 사람이 직접 부를 때만 쓰는 스킬은 `disable-model-invocation: true`를 넣는다.
+2. `python3 scripts/sync-marketplace.py` 로 검사하고 marketplace.json을 다시 만든다.
+3. 커밋하고 push한다.
 
-## 로컬 적용
+## 설치
 
 ```bash
-apm install --target claude   # .claude/ 에 반영
+# Claude Code 플러그인 (묶음 단위)
+/plugin marketplace add hseunghwan/my-harness
+/plugin install work@my-harness
+/plugin install life@my-harness
+
+# skills CLI (여러 에이전트, 스킬 단위)
+npx skills add hseunghwan/my-harness --skill quiz
+
+# APM
+apm install hseunghwan/my-harness
 ```
 
-## 배포
+## 외부 항목 기록
 
-레지스트리 없음. git push + semver 태그가 곧 배포.
+외부에서 받은 것, 도구가 관리하는 것, 프로젝트에 딸린 것, 공개할 수 없는 것은 `docs/external.md`에 누적 기록한다.
 
 ```bash
-git tag v0.1.0 && git push --tags
+python3 scripts/scan.py          # 이 PC에서 아직 기록 안 된 항목 확인
+python3 scripts/scan.py --write  # 미분류 표에 추가 → 분류 후 섹션 이동
 ```
 
-## 다른 프로젝트에서 소비
+## 주의
 
-```yaml
-# 그 프로젝트의 apm.yml
-dependencies:
-  apm:
-    - hseunghwan/my-harness#v0.1.0
-```
-```bash
-apm install
-```
-
-apm 없는 환경엔 `apm pack --marketplace claude`로 Claude Code 플러그인 번들 생성.
-
-## 설계 문서
-
-[docs/superpowers/specs/2026-06-20-my-harness-apm-package-design.md](docs/superpowers/specs/2026-06-20-my-harness-apm-package-design.md)
+공개 저장소다. 회사 스킬, 사내 주소, 토큰, 개인 경로는 넣지 않는다.

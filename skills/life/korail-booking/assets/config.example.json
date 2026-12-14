@@ -1,0 +1,16 @@
+{
+  "dep": "풍기",
+  "arr": "청량리",
+  "date": "20261211",
+  "trains": ["1614"],
+  "timeFrom": "0000",
+  "timeTo": "2359",
+  "seatClass": "gen",
+  "adults": 1,
+  "waitlist": false,
+  "waitlistSpecial": false,
+  "intervalSec": [5, 10],
+  "logEvery": 30,
+  "browser": { "space": 43, "page": "p1" },
+  "notify": { "envFile": "/ABSOLUTE/PATH/TO/notify.env" }
+}

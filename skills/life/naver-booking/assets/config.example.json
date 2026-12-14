@@ -1,0 +1,20 @@
+{
+  "name": "우모크 홀",
+  "businessTypeId": 6,
+  "businessId": "1712971",
+  "bizItemId": "7941686",
+  "dates": ["2026-12-19"],
+  "times": ["17:00", "19:30"],
+  "people": 2,
+  "memo": {
+    "레터링": "Happy Christmas",
+    "알러지|알레르기": "-"
+  },
+  "requiredMemoDefault": "-",
+  "selectAnswers": ["확인", "동의", "네"],
+  "payment": "samsungpay",
+  "space": 40,
+  "interval": 20,
+  "workDir": "/ABSOLUTE/PATH/TO/naver-booking",
+  "envFile": "/ABSOLUTE/PATH/TO/notify.env"
+}
