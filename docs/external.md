@@ -73,6 +73,7 @@
 | `frontend-design@claude-plugins-official` | plugin | work | anthropics/claude-plugins-official | 참조 | user | |
 | `skill-creator@claude-plugins-official` | plugin | work | anthropics/claude-plugins-official | 참조 | user | |
 | `claude-hud@claude-hud` | plugin | work | jarrodwatts/claude-hud | 참조 | user | |
+| `context-mode@context-mode` | plugin | work | mksglu/context-mode | 참조 | user | 긴 도구 출력을 로컬 색인에 두는 MCP+훅 플러그인 |
 | `humanizer-ko@humanizer-ko` | plugin | life | choconyam/humanizer-ko | 참조 | user | |
 | `llmwiki@llmwiki` | plugin | work | hseunghwan/llmwiki-app (직접 제작) | 참조 | user | 별도 저장소로 관리 |
 | `humanize-korean@im-not-ai` | plugin | life | epoko77-ai/im-not-ai | 프로젝트 | ~/workspace/Jinsei | 프로젝트 스코프 |
@@ -94,6 +95,7 @@
 | `openai-codex` | marketplace | work | openai/codex-plugin-cc | 참조 | user | |
 | `cursor-plugins` | marketplace | work | cursor/plugins | 참조 | user | |
 | `claude-hud` | marketplace | work | jarrodwatts/claude-hud | 참조 | user | |
+| `context-mode` | marketplace | work | mksglu/context-mode | 참조 | user | |
 | `llmwiki` | marketplace | work | hseunghwan/llmwiki-app | 참조 | user | |
 | `humanizer-ko` | marketplace | life | choconyam/humanizer-ko | 참조 | user | |
 | `im-not-ai` | marketplace | life | epoko77-ai/im-not-ai | 참조 | user | |
