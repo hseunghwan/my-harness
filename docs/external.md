@@ -52,6 +52,7 @@
 | `skill-creator` | skill | work | claude.ai, Codex 내장, anthropics/skills | 도구 | claude.ai 동기화, ~/.codex/skills/.system | 같은 이름의 플러그인도 있음 |
 | `create-statusline` | skill | work | Codex 내장 | 도구 | ~/.codex/skills/.system | |
 | `imagegen` | skill | work | Codex 내장 | 도구 | ~/.codex/skills/.system | |
+| `match-settings-to-the-task` | skill | work | Codex 내장 | 도구 | ~/.codex/skills/.system | |
 | `openai-docs` | skill | work | Codex 내장 | 도구 | ~/.codex/skills/.system | |
 | `review-agent` | skill | work | Codex 내장 | 도구 | ~/.codex/skills/.system | |
 | `skill-installer` | skill | work | Codex 내장 | 도구 | ~/.codex/skills/.system | |
@@ -127,6 +128,7 @@
 | `orca` | project | work | stablyai/orca의 포크 | 프로젝트 | ~/workspace/orca | `skills/`는 제품 소스. 플러그인 2개 |
 | `orca-wt/pane-move-desktop-host` | project | work | orca worktree | 프로젝트 | ~/workspace/orca-wt/pane-move-desktop-host | orca와 같음 |
 | `orca-wt/tab-into-pane` | project | work | orca worktree | 프로젝트 | ~/workspace/orca-wt/tab-into-pane | orca와 같음 |
+| `subtube` | project | work | hseunghwan/SubTube | 프로젝트 | ~/workspace/subtube | 직접 만든 스킬 copy-review(codex 문구 검수 절차) 1개 |
 
 ## 미분류
 
