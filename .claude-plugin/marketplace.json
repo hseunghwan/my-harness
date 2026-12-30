@@ -30,6 +30,7 @@
         "./explain-change",
         "./explain-diff-html",
         "./quiz",
+        "./service-storyboard",
         "./visual-playground"
       ]
     }
